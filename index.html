@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dreams Beauty Care & Dreams Fashion</title>
+  <link href="Dreams-Icon.png" rel="icon">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="top-header">
+  <img src="Dreams Beauty Care.png" class="header-logo side-logo" alt="Dreams Beauty Care">
+
+  <img src="Dreams_New_SVG.png" class="header-logo main-logo" alt="Dreams">
+
+  <img src="Dreams Fashion.png" class="header-logo side-logo" alt="Dreams Fashion">
+</header>
+
+
+<!-- MAIN CARD -->
+<main class="container my-4">
+  <div class="bill-card print-area">
+
+
+    <h3 class="section-title">Service Bill</h3>
+
+    <!-- SERVICES -->
+    <div id="services"></div>
+
+    <button class="btn btn-soft w-100 my-2" onclick="addService()">➕ Add Service</button>
+
+    <!-- SUMMARY -->
+    <div class="summary-box">
+      <div class="d-flex justify-content-between">
+        <span>Subtotal</span>
+        <span>₹ <span id="subtotal">0</span></span>
+      </div>
+
+      <input type="text" id="discount" class="form-control my-2"
+        placeholder="Discount (₹ or %)" oninput="calculateTotal()">
+
+      <div class="d-flex justify-content-between total">
+        <span>Final Amount</span>
+        <span>₹ <span id="finalAmount">0</span></span>
+      </div>
+    </div>
+
+    <!-- BRAND STRIP -->
+    
+
+    <!-- PAYMENT -->
+    <button class="btn btn-gold w-100 my-3" onclick="generateQR()">
+      Generate Payment QR
+    </button>
+
+    <div id="qrSection">
+      <img id="qrImage">
+      <p>Scan & Pay using any UPI app (GPay / PhonePe / Paytm)</p>
+    </div>
+
+    <!-- ACTIONS -->
+    <div class="d-flex gap-2 mt-3">
+      <button class="btn btn-outline-secondary w-50" onclick="window.print()">🖨️ Print</button>
+      <button class="btn btn-outline-danger w-50" onclick="resetAll()">🔄 Reset</button>
+    </div>
+
+  </div>
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <img src="logo-icon.jpeg" class="footer-logo">
+  <p>#PeopleOverProfit</p>
+  <p>Powered by RA24 DigiWorks</p>
+  <small>Digital Partner – RA24 DigiWorks</small>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

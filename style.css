@@ -1,0 +1,250 @@
+/* ===============================
+   GLOBAL
+================================ */
+body {
+  background: #fffaf5;
+  font-family: "Poppins", sans-serif;
+  color: #3b2f2f;
+  margin: 0;
+}
+
+/* ===============================
+   HEADER (LOGO FIX – FINAL)
+================================ */
+.top-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 28px; /* balanced height */
+  background: linear-gradient(135deg, #f4c2c2, #f8d5c2);
+}
+
+/* ALL HEADER LOGOS */
+.header-logo {
+  height: 85px;          /* 🔥 BIG LOGOS */
+  width: auto;
+  object-fit: contain;
+}
+
+/* CENTER LOGO – EMPHASIS */
+.main-logo {
+  height: 95px;
+}
+
+/* ===============================
+   MAIN CARD
+================================ */
+.bill-card {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(6px);
+  border-radius: 22px;
+  padding: 18px;
+  max-width: 900px;
+  margin: auto;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.07);
+  animation: fadeIn 0.6s ease;
+}
+
+.section-title {
+  text-align: center;
+  color: #c9a24d;
+  margin-bottom: 14px;
+}
+
+/* ===============================
+   SERVICES
+================================ */
+.service-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.service-row input {
+  flex: 1;
+  border-radius: 14px;
+  border: none;
+  padding: 10px 12px;
+  box-shadow: inset 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.remove-btn {
+  border: none;
+  background: transparent;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+/* ===============================
+   BUTTONS
+================================ */
+.btn {
+  padding: 10px 16px;
+}
+
+.btn-soft {
+  background: linear-gradient(135deg, #f7c6d0, #f4b3b3);
+  border-radius: 16px;
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, #c9a24d, #e6c56f);
+  color: white;
+  border-radius: 18px;
+  font-weight: 600;
+}
+
+/* ===============================
+   SUMMARY
+================================ */
+.summary-box {
+  background: #fff;
+  padding: 14px;
+  border-radius: 16px;
+  box-shadow: inset 0 2px 6px rgba(0,0,0,0.08);
+}
+
+.total {
+  font-weight: bold;
+  margin-top: 8px;
+}
+
+/* ===============================
+   BRAND STRIP
+================================ */
+.brand-strip {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin: 12px 0;
+}
+
+.brand-strip img {
+  width: 56px;
+  padding: 6px;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #fffaf6, #f5d3c6);
+  box-shadow: 0 8px 18px rgba(201,162,77,0.3);
+}
+
+/* ===============================
+   QR SECTION
+================================ */
+#qrSection {
+  display: none;
+  text-align: center;
+  margin-top: 16px;
+  padding: 16px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #fffaf6, #fbe4d8);
+}
+
+#qrImage {
+  width: 200px;
+  background: #fff;
+  padding: 10px;
+  border-radius: 16px;
+}
+
+/* ===============================
+   FOOTER
+================================ */
+.footer {
+  margin-top: 28px;
+  padding: 18px;
+  text-align: center;
+  background: linear-gradient(135deg, #f7d1c4, #f3bfc4);
+  border-radius: 24px 24px 0 0;
+}
+
+.footer-logo {
+  width: 64px;
+  margin-bottom: 6px;
+}
+
+/* ===============================
+   ANIMATION
+================================ */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===============================
+   MOBILE OPTIMIZATION
+================================ */
+@media (max-width: 576px) {
+  .top-header {
+    padding: 10px 16px;
+  }
+
+  .header-logo {
+    height: 60px;
+  }
+
+  .main-logo {
+    height: 70px;
+  }
+
+  .bill-card {
+    padding: 16px;
+  }
+}
+/* ===============================
+   PRINT RECEIPT FIX
+================================ */
+@media print {
+
+  /* Hide everything */
+  body * {
+    visibility: hidden;
+  }
+
+  /* Show only receipt */
+  .print-area,
+  .print-area * {
+    visibility: visible;
+  }
+
+  /* Position receipt properly */
+  .print-area {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    margin: 0;
+    padding: 12px;
+    box-shadow: none;
+    border-radius: 0;
+    background: #fff;
+  }
+
+  /* Remove buttons inside receipt */
+  button,
+  .btn {
+    display: none !important;
+  }
+
+  /* Remove QR background */
+  #qrSection {
+    background: none;
+    box-shadow: none;
+  }
+
+  /* Print-friendly text */
+  body {
+    background: #fff;
+    color: #000;
+  }
+}
+@media print {
+  .section-title::after {
+    content: " (Receipt)";
+  }
+}
